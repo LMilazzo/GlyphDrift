@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glyphdrift</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="art" aria-label="Your picture drawn in characters. Move or drag the pointer through it."></canvas>
+  <p id="message" role="status" hidden></p>
+  <button id="show-panel" type="button" hidden>Show controls</button>
+</main>
+
+<aside id="panel" aria-label="Controls">
+  <header>
+    <h1>Glyphdrift</h1>
+    <button id="hide-panel" type="button" title="Shortcut: H">Hide</button>
+  </header>
+
+  <div class="actions">
+    <button id="open" type="button" class="primary">Open image</button>
+    <button id="export" type="button">Export web page</button>
+    <input id="file" type="file" accept="image/*" hidden>
+  </div>
+  <p id="info" class="note">Drop or paste an image anywhere.</p>
+
+  <form id="controls" autocomplete="off">
+    <fieldset>
+      <legend>Picture</legend>
+      <label>Fit
+        <select name="fit"><option value="whole">Whole image</option><option value="fill">Fill screen</option></select></label>
+      <label>Size <output></output><input type="range" name="zoom" min="0.4" max="3" step="0.05"></label>
+      <label>Across <output></output><input type="range" name="posX" min="-1" max="1" step="0.02"></label>
+      <label>Down <output></output><input type="range" name="posY" min="-1" max="1" step="0.02"></label>
+      <label>Contrast <output></output><input type="range" name="contrast" min="0.5" max="3" step="0.05"></label>
+      <label>Brightness <output></output><input type="range" name="brightness" min="-0.5" max="0.5" step="0.02"></label>
+      <label>Detail <output></output><input type="range" name="detail" min="0" max="3" step="0.1"></label>
+      <label>Clear background <output></output><input type="range" name="background" min="0" max="1" step="0.02"></label>
+      <label class="check"><input type="checkbox" name="invert"> Swap light and dark</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Characters</legend>
+      <label>Style
+        <select name="charset">
+          <option value="classic">Classic ASCII</option>
+          <option value="letters">Letters</option>
+          <option value="code">Code</option>
+          <option value="binary">Binary</option>
+          <option value="dots">Dots</option>
+          <option value="pixels">Pixels</option>
+          <option value="custom">Your own</option>
+        </select></label>
+      <label id="custom-row" hidden>Your characters
+        <input type="text" name="custom" maxlength="200" spellcheck="false" placeholder="Type any characters"></label>
+      <label>Character size <output></output><input type="range" name="cell" min="5" max="24" step="1"></label>
+      <label>Grain <output></output><input type="range" name="dither" min="0" max="1" step="0.05"></label>
+      <label class="check"><input type="checkbox" name="contours"> Draw outlines with strokes</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Colour</legend>
+      <label>Theme
+        <select name="theme">
+          <option value="charcoal">Charcoal</option>
+          <option value="black">Black</option>
+          <option value="blue">Blue</option>
+          <option value="paper">Paper</option>
+        </select></label>
+      <label>Accent from
+        <select name="accent">
+          <option value="auto">Strongest colour</option>
+          <option value="red">Reds</option>
+          <option value="gold">Golds</option>
+          <option value="green">Greens</option>
+          <option value="blue">Blues</option>
+          <option value="violet">Violets</option>
+          <option value="off">None</option>
+        </select></label>
+      <label>Accent colour <input type="color" name="accentColor"></label>
+      <label>Accent reach <output></output><input type="range" name="accentReach" min="0" max="1" step="0.05"></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Motion</legend>
+      <label>Brush size <output></output><input type="range" name="radius" min="0.03" max="0.3" step="0.01"></label>
+      <label>Push <output></output><input type="range" name="force" min="0.2" max="2.5" step="0.1"></label>
+      <label>Rebuild speed <output></output><input type="range" name="rebuild" min="0.3" max="2.5" step="0.1"></label>
+      <label>Glow <output></output><input type="range" name="glow" min="0" max="1" step="0.05"></label>
+      <label>Stars <output></output><input type="range" name="stars" min="0" max="1" step="0.05"></label>
+    </fieldset>
+    <button id="reset" type="button">Reset controls</button>
+  </form>
+</aside>
+
+<script src="src/runtime.js"></script>
+<script src="src/sample.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
