@@ -9,12 +9,12 @@ function GlyphdriftRuntime() {
 
   const DEFAULTS = {
     // picture
-    fit: 'whole', zoom: 1, posX: 0, posY: 0,
-    contrast: 1.25, brightness: 0, detail: 0.8, background: 0.16, invert: false,
+    fit: 'whole', zoom: 1.1, posX: 0, posY: 0.08,
+    contrast: 1.1, brightness: -0.06, detail: 0, background: 0.04, invert: false,
     // characters
-    charset: 'classic', custom: '', cell: 8, contours: true, dither: 0.6,
+    charset: 'classic', custom: '', cell: 5, contours: true, dither: 0,
     // colour
-    theme: 'charcoal', accent: 'auto', accentColor: '#e0281e', accentReach: 0.5,
+    theme: 'black', accent: 'gold', accentColor: '#dfc681', accentReach: 0.5,
     // motion
     radius: 0.11, force: 1, rebuild: 1, glow: 0.8, stars: 0.4,
   };

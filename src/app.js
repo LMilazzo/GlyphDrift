@@ -4,7 +4,7 @@
   const runtime = GlyphdriftRuntime();
   const form = $('controls');
   const settings = { ...runtime.DEFAULTS };
-  let image = paintSample();
+  let image = null;
   let name = 'artwork';
   let art = null;
   let messageTimer = 0;
@@ -133,6 +133,7 @@ picture.src = ${json(picture)};
 `;
   }
   $('export').addEventListener('click', () => {
+    if (!image) return;
     const file = `${name}-glyphdrift.html`;
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([buildPage()], { type: 'text/html' }));
@@ -143,12 +144,15 @@ picture.src = ${json(picture)};
   });
 
   fillForm();
-  try {
+  async function start() {
+    const first = new Image();
+    first.src = STARTING_IMAGE;
+    await first.decode();
+    if (!image) image = shrink(first, 2400); // unless one was opened while this loaded
     art = runtime.mount($('art'), image, settings, (r) => {
       $('info').textContent = `${r.cols} × ${r.rows} grid, ${r.count.toLocaleString()} characters. Drop or paste an image anywhere.`;
     });
-  } catch (err) {
-    say(err.message, true);
   }
+  start().catch((err) => say(err.message, true));
   window.glyphdrift = { openFile, buildPage, settings }; // handy from the console and in tests
 })();

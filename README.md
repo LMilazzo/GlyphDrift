@@ -167,7 +167,7 @@ There is nothing to compile. Edit a file and reload `index.html`.
 | `index.html` | Editor page and controls |
 | `src/runtime.js` | Image conversion, simulation and drawing |
 | `src/app.js` | Editor behaviour and export |
-| `src/sample.js` | Draws the starting picture |
+| `src/sample.js` | Holds the starting picture |
 | `src/style.css` | Editor styles |
 
 `src/runtime.js` is one self-contained function because the exporter copies its source into every exported page. Keep everything it needs inside that function.
