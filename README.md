@@ -4,11 +4,9 @@ Turn any image into interactive ASCII art that you can use as a live Windows wal
 
 Every character is its own particle. Move your cursor through the picture and the characters flow aside, pile up around the hole, then drift home and rebuild it.
 
-![A sword in front of a moon, drawn in text characters. A cursor sweeps through it, the characters scatter, and the picture rebuilds.](docs/demo.gif)
-
-More examples, recorded from the screen:
-
 ![A cloaked knight holding a sword upright in a dark field. The cursor draws winding trails through the clouds and cloak, which close up behind it.](docs/demo-knight.webp)
+
+![A sword in front of a moon, drawn in text characters. A cursor sweeps through it, the characters scatter, and the picture rebuilds.](docs/demo.gif)
 
 ![A winged creature in silhouette against a pale sky of characters. The cursor cuts trails through the sky that fill back in.](docs/demo-dragon.webp)
 
