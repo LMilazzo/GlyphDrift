@@ -25,6 +25,7 @@ Every character is its own particle. Move your cursor through the picture and th
 - [Troubleshooting](#troubleshooting)
 - [How it works](#how-it-works)
 - [Development](#development)
+- [Licence](#licence)
 
 ## Quick start
 
@@ -177,3 +178,7 @@ There is nothing to compile. Edit a file and reload `index.html`.
 Default settings, themes and character sets are at the top of `src/runtime.js`. A new theme or character set also needs an option in `index.html`.
 
 Bug reports and pull requests are welcome. For a problem with an artwork, include your browser, your settings and, if you can share it, the image.
+
+## Licence
+
+The code is available under the [MIT License](LICENSE).
